@@ -1,7 +1,9 @@
-# CriptoBridge Government · Resultados de laboratório
+# CriptoBridge Government · mTLS pós-quântico em laboratório
 **Leonardo Sanders · FILE1–FILE5 · Kali Linux · TCP loopback**
 
-**1 GiB recebido sem diferença de conteúdo.** Na execução FILE5, o receptor confirmou 2.048 blocos de 512 KiB. As duas pontas concluíram 2.047 atualizações bilaterais das chaves de tráfego e encerraram a sessão TLS de forma ordenada. O arquivo recebido coincidiu com a origem na comparação byte a byte e no SHA-256.
+**FILE5 · 1 GiB transferido com TLS 1.3 e autenticação mútua (mTLS).** Cliente e servidor autenticaram-se mutuamente com ML-DSA-65. Para estabelecer o segredo compartilhado, usaram ML-KEM-768 sem combinação híbrida.
+
+O receptor confirmou 2.048 blocos de 512 KiB. As duas pontas concluíram 2.047 atualizações bilaterais das chaves de tráfego e encerraram a sessão TLS de forma ordenada. O arquivo recebido coincidiu com a origem na comparação byte a byte e no SHA-256.
 
 ## Evolução das transferências
 
@@ -34,7 +36,7 @@ FILE2 identifica a segunda carga, executada com o programa que ainda emitia o r�
 
 A vazão corresponde a 1.024 MiB divididos por 183,211385 segundos. Os picos de memória são individuais. A execução ocorreu dentro de uma única máquina virtual, com dados sintéticos. O resultado não mede capacidade máxima, desempenho entre máquinas ou comportamento em uma rede de longa distância.
 
-## FILE5 · Evidências da negociação
+## FILE5 · Evidências da negociação mTLS
 
 O resumo da captura, restrito aos 64 primeiros quadros, identificou o ClientHello no quadro 4 e o ServerHello no quadro 6. O grupo oferecido e selecionado foi ML-KEM-768 (0x0201), sem combinação híbrida. A sessão negociou TLS 1.3 e TLS_AES_256_GCM_SHA384 (0x1302).
 
@@ -48,7 +50,7 @@ Os registros dos participantes informaram autenticação mútua com ML-DSA-65 e 
 
 ## English summary
 
-In a single Kali Linux VM, FILE5 transferred 1 GiB of synthetic data over a local TCP connection using TLS 1.3. The handshake capture summary identified standalone ML-KEM-768 and TLS_AES_256_GCM_SHA384. The endpoints reported mutual ML-DSA-65 authentication, 2,047 bilateral traffic key updates and orderly shutdown. All 2,048 blocks were acknowledged. The received file matched the original byte for byte and by SHA-256. Measured goodput was 5.589 MiB/s over 183.211 seconds, including synchronization and acknowledgments.
+In a single Kali Linux VM, FILE5 transferred 1 GiB of synthetic data over a local TCP connection using TLS 1.3 with mutual authentication (mTLS). The handshake capture summary identified standalone ML-KEM-768 and TLS_AES_256_GCM_SHA384. The endpoints reported mutual ML-DSA-65 authentication, 2,047 bilateral traffic key updates and orderly shutdown. All 2,048 blocks were acknowledged. The received file matched the original byte for byte and by SHA-256. Measured goodput was 5.589 MiB/s over 183.211 seconds, including synchronization and acknowledgments.
 
 These are project-reported laboratory results. Independent validation, production approval and a FIPS-approved GCM path have not been established.
 
