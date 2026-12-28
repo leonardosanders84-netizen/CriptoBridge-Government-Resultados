@@ -2,6 +2,28 @@
 
 **Leonardo Sanders · Brasil · Resultados de laboratório em Kali Linux**
 
+## Atualização · TCP129
+
+**Um servidor experimental, dois clientes e uma interrupção controlada.** O controlador interrompeu o primeiro cliente após a recepção de 256 MiB e antes da 16ª confirmação. O servidor liberou os 34 contextos da sessão interrompida. Após uma pausa coordenada, a segunda sessão completou 1 GiB no mesmo processo, com igualdade byte a byte e SHA-256. O primeiro arquivo foi classificado como parcial.
+
+| Resultado | Observação |
+|---|---|
+| TCP126 | Uma transferência de 1 GiB com 63 pares de atualização de chaves. |
+| TCP127 | Dois processos servidores independentes transferiram 1 GiB cada, com 64 pontos de sincronização. |
+| TCP128 | Execução bloqueada na admissão após erro do provedor. A causa raiz segue aberta. |
+| TCP128-R1 | Inicialização sequencial com autotestes preservados. Em seguida, duas transferências simultâneas de 1 GiB no mesmo processo. Vazão agregada de 93,50 MiB/s em uma janela de 2.016 MiB. |
+| TCP129 | 68 entradas anteriores preservadas, 96 novas admissões e 48 pares de atualização de chaves após o corte. Liberação de 164/164 contextos. |
+
+**Documentação dos ensaios**
+
+- [Histórico Windows, Linux e TCP até 82](resultados/historico.md) — inclui etapas com documentação parcial.
+- [TCP83 a TCP129, bloqueios e revisões](resultados/TCP83-129.md) — memória, persistência, interoperabilidade, concorrência e desconexão.
+- [Índice de 53 relatórios privados em CSV](resultados/relatorios.csv) — identificadores SHA-256 registrados nos históricos e nas saídas de laboratório. O índice inclui execuções bloqueadas. Não representa 53 aprovações.
+
+As medições recentes ocorreram em loopback, com dados sintéticos e um adaptador experimental. Os indicadores EVP observados não estabelecem certificação FIPS ou aprovação de produção. A conferência independente dos hashes exige os relatórios originais. Os executáveis, as credenciais, os registros brutos e o código proprietário permanecem privados.
+
+## Marcos anteriores
+
 O CriptoBridge Government transferiu **4 GiB + 1 byte** em cinco sessões TLS 1.3 com autenticação mútua. O receptor reuniu os segmentos e confirmou os 4.294.967.297 bytes. O arquivo recebido coincidiu com o original byte a byte e pelo SHA-256.
 
 Em um ensaio separado, **um único processo servidor Rust concluiu 61 sessões sequenciais em 600,51 segundos**. O executor confirmou 61 arquivos e registrou 122 atualizações bilaterais de chaves.
@@ -195,6 +217,8 @@ Os registros dos participantes informaram autenticação mútua com ML-DSA-65 e 
 | Relatório original privado | `6b33ae420b7fb436f9f29b5c8161d6e3eb469641bee614dbe04957a3a10e3078` |
 
 ## English summary
+
+In TCP129, one experimental server process handled two authenticated clients on IPv4 loopback. The controller stopped one client after the server received 256 MiB. Following a coordinated pause for cleanup, the other client completed its 1 GiB transfer with 48 further key update exchanges. The interrupted file was verified as a partial prefix only. [Test results and limitations](resultados/TCP83-129.md) are available in Portuguese.
 
 FILE6-B transferred a 4 GiB + 1 byte file across five local TCP sessions using TLS 1.3, standalone ML-KEM-768 and mutual ML-DSA-65 authentication. The reassembled file matched the original byte for byte and by SHA-256. In a separate run over private Unix sockets, a single Rust server process completed 61 sequential mTLS transfers and 122 bilateral key updates in 600.51 seconds, with a fresh worker thread for each session.
 
