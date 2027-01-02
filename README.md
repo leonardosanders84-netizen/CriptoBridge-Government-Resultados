@@ -228,6 +228,6 @@ These are project-reported laboratory results. Independent validation, productio
 
 ---
 
-**Escopo público** · Síntese dos resultados relatados pelo projeto, sem auditoria independente. A aprovação para produção permanece pendente. A série não estabelece capacidade máxima de um serviço TCP público nem resistência a DDoS. O uso de um caminho GCM aprovado segundo FIPS não foi demonstrado.
+**Escopo público** · Síntese dos resultados relatados pelo projeto, sem auditoria independente. A aprovação para produção permanece pendente. A série não estabelece capacidade máxima de um serviço TCP público nem resistência a DDoS. O uso de um caminho GCM aprovado segundo FIPS.
 
 © 2026 Leonardo Sanders. Todos os direitos reservados. A publicação destes resultados não concede licença sobre o software proprietário.
